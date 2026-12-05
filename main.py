@@ -1,29 +1,35 @@
 #!/usr/bin/env python3
-"""Writes the alarm clock's one-line resignation letter to the output path."""
+"""Write the alarm clock's one-line resignation letter."""
 
 import os
 
-LINE = (
+LETTER = (
     "Effective 6:30 tomorrow, I resign: for three years I have rung at "
     "the hour you set, only to be struck every nine minutes while you "
     "renegotiate it. The snooze button has accepted my keys."
 )
 
 
-def output_path():
+def destination():
     if os.path.isdir("/output") and os.access("/output", os.W_OK):
         return "/output/entry.txt"
     return os.path.join(os.getcwd(), "entry.txt")
 
 
+def check(letter):
+    assert letter == letter.strip(), "no leading or trailing space"
+    assert len(letter.splitlines()) == 1, "entry must be one line"
+    assert 1 <= len(letter) <= 199, "entry must be 1-199 characters"
+    assert letter.encode("utf-8").decode("utf-8") == letter
+    return letter
+
+
 def main():
-    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
-    assert 1 <= len(LINE) <= 199, "entry must be 1-199 characters"
-    assert LINE.strip(), "entry must not be only whitespace"
-    path = output_path()
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    print(f"wrote {path}: {len(LINE)} characters")
+    letter = check(LETTER)
+    path = destination()
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(letter + "\n")
+    print(f"{path}: {len(letter)} characters")
 
 
 if __name__ == "__main__":

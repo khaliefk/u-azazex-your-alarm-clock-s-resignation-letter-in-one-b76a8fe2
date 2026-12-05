@@ -30,7 +30,9 @@ python3 main.py
 
 Standard library only, deterministic. Writes the line to
 `/output/entry.txt` (falling back to `./entry.txt` when `/output` is not
-available) and asserts it is a single line of 1-199 characters.
+available) and asserts it is a single line of 1-199 characters. Two runs
+produce byte-identical output (sha256
+`388b550d0e4e359d4c12d87b957c71b02ba4fe5c174b57f75a9dab8a9a13bf00`).
 
 ## License
 
